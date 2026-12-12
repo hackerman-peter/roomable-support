@@ -144,6 +144,27 @@ describe("Roomable private report hosting", () => {
     expect(html).not.toMatch(/apps\.apple\.com|App Store|5-stars|<blockquote|showLaurel|launch-preview-notice|Tap the circle/i);
   });
 
+  it("hands desktop visitors the same Apple invitation as the iPhone links", async () => {
+    for (const path of ["/", "/start/"]) {
+      const html = await (await open(path)).text();
+      expect(html).toContain('href="/assets/install.css"');
+      expect(html).toContain('src="/assets/testflight.png"');
+      expect(html).toContain("Scan with your iPhone");
+      const invitations = html.match(/https:\/\/testflight\.apple\.com\/join\/[^"]+/g);
+      expect(new Set(invitations)).toEqual(new Set(["https://testflight.apple.com/join/btHHRKJE"]));
+    }
+    const css = await (await open("/assets/install.css")).text();
+    expect(css).toMatch(/\.scan-code,.*display: none/);
+    expect(css).toContain("@media (min-width: 1024px)");
+    const image = await open("/assets/testflight.png");
+    expect(image.status).toBe(200);
+    expect(image.headers.get("Content-Type")).toContain("image/png");
+    // Verify the payload with Verification/testflight-qr.swift before accepting replacement bytes.
+    const digest = await crypto.subtle.digest("SHA-256", await image.arrayBuffer());
+    const hex = [...new Uint8Array(digest)].map(x => x.toString(16).padStart(2, "0")).join("");
+    expect(hex).toBe("de594e39289da625d162a96836f75cfbf6d8fa32d955c50067b365f26f51aaaa");
+  });
+
   it("keeps interviews optional and separate from installation", async () => {
     const html = await (await open("/")).text();
     expect(html).toContain('href="#pilot"');

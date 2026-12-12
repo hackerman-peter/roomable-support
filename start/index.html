@@ -12,6 +12,7 @@
   <link rel="icon" href="/assets/roomable-icon-120.png">
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/start.css?v=1">
+  <link rel="stylesheet" href="/assets/install.css">
   <script defer src="/assets/start.js?v=1"></script>
 </head>
 <body>
@@ -23,8 +24,14 @@
     <header>
       <h1>Your first <em>rent check</em></h1>
       <p>Try three rooms at one property. Your tenants keep paying as usual.</p>
-      <a class="button" href="https://testflight.apple.com/join/btHHRKJE">Try free on TestFlight <span aria-hidden="true">↗</span></a>
-      <p class="small">iPhone · iOS 17 or later · Apple or Google sign-in</p>
+      <div class="install-options" style="margin-top:18px">
+        <img class="scan-code" src="/assets/testflight.png" alt="Roomable TestFlight invitation" width="148" height="148">
+        <div style="display:flex;flex-direction:column;align-items:flex-start;gap:10px">
+          <span class="scan-label">Scan with your iPhone</span>
+          <a class="button" style="margin-top:0" href="https://testflight.apple.com/join/btHHRKJE">Try free on TestFlight <span aria-hidden="true">↗</span></a>
+          <p class="small" style="margin-top:0">iPhone · iOS 17 or later · Apple or Google sign-in</p>
+        </div>
+      </div>
     </header>
 
     <ol aria-label="Getting started">

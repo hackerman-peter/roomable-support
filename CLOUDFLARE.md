@@ -195,3 +195,17 @@ All 35 tests, type checks, XML validation and the dry run passed. The public
 XML and crawler instructions matched the deployment. A missing report token
 returned 404 and the noindex header stayed in place. Search visibility and
 clicks remain unverified. The prior version was `1cb0c7e3-dede-481b-a4c7-787e081704a1`.
+
+### Desktop to iPhone installation · 12 December 2026
+
+Version `15510422-a724-401f-b6fc-f1524eb3bda6` lets desktop visitors scan the
+public Apple invitation on the home and first check pages. Both pages keep a
+direct TestFlight link. The static code has no redirect or tracking service.
+The previous version was `ae553e7d-0638-4369-8838-4d0058cec355`.
+
+All 36 tests, type checking, the deployment dry run and release web checks passed.
+The live pages show the code at 148 pixels on desktop and hide it at 390 pixels.
+On macOS, `swift Verification/testflight-qr.swift` decodes the original and
+display size. If Apple changes the invitation, update the URL in the pages,
+tests and Swift file, regenerate with `--write`, check the decoded URL, then
+update the image checksum in the test.
