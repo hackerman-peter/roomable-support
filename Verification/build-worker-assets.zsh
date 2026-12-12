@@ -22,6 +22,7 @@ cp -- "$repository_root/start/index.html" "$output_dir/start/index.html"
 cp -R -- "$repository_root/assets/." "$output_dir/assets/"
 cp -- "$repository_root/_headers" "$output_dir/_headers"
 cp -- "$repository_root/robots.txt" "$output_dir/robots.txt"
+cp -- "$repository_root/sitemap.xml" "$output_dir/sitemap.xml"
 
 print "Prepared Roomable Worker assets at $output_dir"
 

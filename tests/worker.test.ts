@@ -84,6 +84,26 @@ describe("Roomable private report hosting", () => {
     expect(await response.text()).toContain("Roomable");
   });
 
+  it("lists only canonical public pages for search engines", async () => {
+    const base = "https://roomable.deploid.now";
+    const robots = await open("/robots.txt");
+    expect(robots.status).toBe(200);
+    expect(await robots.text()).toContain(`Sitemap: ${base}/sitemap.xml`);
+    const response = await open("/sitemap.xml");
+    expect(response.status).toBe(200);
+    expect(response.headers.get("Content-Type")).toMatch(/xml/);
+    const xml = await response.text();
+    const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
+    expect(urls.sort()).toEqual(["/", "/privacy/", "/start/", "/support/", "/terms/"].map(path => base + path));
+    expect(xml).not.toMatch(/condition|token=|mailto:|#/i);
+    for (const url of urls) {
+      const page = await open(new URL(url).pathname);
+      expect(page.status).toBe(200);
+      expect(page.headers.get("X-Robots-Tag") ?? "").not.toContain("noindex");
+      expect(await page.text()).toContain(`rel="canonical" href="${url}"`);
+    }
+  });
+
   it("leads to first rent setup from both the invitation and support", async () => {
     const [home, support] = await Promise.all(["/", "/support/"].map(async path => (await open(path)).text()));
     expect(home).toContain('href="/start/"');

@@ -185,3 +185,13 @@ home, support, privacy, terms and both guide assets matched their published
 files. A missing report token returned 404. The mobile invitation led to the
 feedback section, including the fallback instructions for manual email.
 The previous version was `9d91b565-0210-4696-b3cc-d24880047466`.
+
+### Public page discovery · 12 December 2026
+
+Version `ae553e7d-0638-4369-8838-4d0058cec355` publishes the five canonical
+public URLs at `/sitemap.xml` and links it from `/robots.txt`. Keep this
+list explicit to exclude private report routes, parameters and fragments.
+All 35 tests, type checks, XML validation and the dry run passed. The public
+XML and crawler instructions matched the deployment. A missing report token
+returned 404 and the noindex header stayed in place. Search visibility and
+clicks remain unverified. The prior version was `1cb0c7e3-dede-481b-a4c7-787e081704a1`.
