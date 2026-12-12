@@ -84,20 +84,28 @@ describe("Roomable private report hosting", () => {
     expect(await response.text()).toContain("Roomable");
   });
 
-  it("keeps the central launch notice without repeated placeholder captions", async () => {
+  it("links every install button to the free beta without unverified claims", async () => {
     const html = await (await open("/")).text();
-    expect(html).toContain("Keep every room’s rent and shared bills");
-    expect(html).toContain("Launch design preview.");
-    expect(html).toContain("not yet available on the App Store");
-    expect(html).toContain("Testimonials and the five-star badge below are fictional design placeholders, not customer reviews or a verified rating.");
-    expect(html).toContain("In their words");
-    expect(html).not.toContain("fictional example");
-    expect(html).not.toContain("Placeholder · rating unverified");
+    expect(html.match(/href="https:\/\/testflight\.apple\.com\/join\/btHHRKJE"/g)).toHaveLength(6);
+    expect(html).toMatch(/<noscript>[\s\S]*Try Roomable free on TestFlight[\s\S]*<\/noscript>/);
+    expect(html).not.toContain('content="noindex"');
+    expect(html).toContain("Try free on TestFlight");
     expect(html).toContain('href="/support/"');
-    expect(html.match(/<blockquote/g)).toHaveLength(3);
-    expect(html).toContain("app-store-5-stars.png");
-    expect(html).toContain("apps.apple.com/app/id6804918720");
-    for (const path of ["/assets/marketing/runtime.js", "/assets/marketing/react.js", "/assets/marketing/react-dom.js", "/assets/web/today.png", "/assets/film/roomable-launch-landscape.mp4", "/assets/film/roomable-launch-portrait.mp4"]) {
+    expect(html).not.toMatch(/apps\.apple\.com|App Store|5-stars|<blockquote|showLaurel|launch-preview-notice|Tap the circle/i);
+  });
+
+  it("keeps interviews optional and separate from installation", async () => {
+    const html = await (await open("/")).text();
+    expect(html).toContain('href="#pilot"');
+    expect(html).toContain('id="pilot"');
+    expect(html).toContain("mailto:peter.liang.official+roomablepilot@gmail.com?subject=Roomable%20pilot%20interview");
+    expect(html).toContain('scrollIntoView');
+    expect(html).toMatch(/id="pilot"[^]*?href="https:\/\/testflight\.apple\.com\/join\/btHHRKJE"[^>]*>Try the free beta without an interview/);
+    expect(html).not.toMatch(/<form|<input/i);
+  });
+
+  it("serves the beta screens, existing interactive demo and film", async () => {
+    for (const path of ["/assets/web/beta-today.png", "/assets/web/beta-calendar.png", "/assets/web/beta-today-zh.png", "/assets/marketing/runtime.js", "/assets/marketing/react.js", "/assets/marketing/react-dom.js", "/assets/web/today.png", "/assets/film/roomable-launch-landscape.mp4", "/assets/film/roomable-launch-portrait.mp4"]) {
       expect((await open(path)).status).toBe(200);
     }
   });

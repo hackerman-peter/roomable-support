@@ -157,3 +157,17 @@ Store links reference the banner with `aria-describedby`. The footer still
 identifies screenshot data as examples. All 28 tests, typecheck and dry run passed.
 The live browser confirms the exact banner, all three quotes, no repeated labels,
 all images loaded and no horizontal overflow. No media or backend routes changed.
+
+### Public iPhone beta · 12 December 2026
+
+Version `9d91b565-0210-4696-b3cc-d24880047466` opens free TestFlight access
+and an optional interview by email. The homepage is indexable and uses sample
+iPhone screens. The prior rating, draft testimonials and launch notice are
+removed. Shared links to `/#pilot` now scroll after the page renders.
+
+All 31 tests, type checks and the deployment dry run passed. On a fresh mobile
+visit the invitation opened below the header and the independent installation
+link reached Apple’s Roomable beta. No interview message was sent. The home,
+support, privacy and terms pages returned 200, and a missing report token
+returned 404. The report handler, storage and private routes are unchanged.
+The last version before the pilot was `070fa032-403f-456f-9f33-26e45c8bdfb9`.
