@@ -78,10 +78,40 @@ describe("Roomable private report hosting", () => {
     expect(backend).toHaveBeenCalledTimes(2);
   });
 
-  it.each(["/", "/support/", "/privacy/", "/terms/"])("preserves the existing public page %s", async (path) => {
+  it.each(["/", "/support/", "/privacy/", "/terms/", "/start/"])("serves the public page %s", async (path) => {
     const response = await open(path);
     expect(response.status).toBe(200);
     expect(await response.text()).toContain("Roomable");
+  });
+
+  it("leads to first rent setup from both the invitation and support", async () => {
+    const [home, support] = await Promise.all(["/", "/support/"].map(async path => (await open(path)).text()));
+    expect(home).toContain('href="/start/"');
+    expect(home).toContain('href="/start/#feedback"');
+    expect(support).toContain('href="/start/"');
+    expect(support).toContain("Apple and Google sign-in");
+    expect(support).not.toContain("email sign-in link");
+  });
+
+  it("keeps check-ins voluntary and out of the report backend", async () => {
+    const backend = vi.spyOn(globalThis, "fetch");
+    const page = await (await open("/start/")).text();
+    expect(page).toContain('href="https://testflight.apple.com/join/btHHRKJE"');
+    expect(page).toContain('id="feedback"');
+    expect(page).toContain("Track rent from");
+    expect(page).toContain("Record payment");
+    const email = new URL(page.match(/href="(mailto:[^"]+)"/)![1].replaceAll("&amp;", "&"));
+    expect(email.pathname).toBe("peter.liang.official+roomablepilot@gmail.com");
+    expect(email.searchParams.get("subject")).toBe("Roomable pilot check-in");
+    expect([...email.searchParams.keys()]).toEqual(["subject", "body"]);
+    expect(email.searchParams.get("body")).toContain("Number of rooms I checked");
+    expect(email.searchParams.get("body")).toContain("leave out tenant details");
+    expect(page).not.toMatch(/<form|<input|<textarea|<iframe|<script[^>]+https?:/i);
+    const script = await open("/assets/start.js");
+    expect(script.status).toBe(200);
+    expect((await open("/assets/start.css")).status).toBe(200);
+    expect(await script.text()).not.toMatch(/fetch\(|sendBeacon|localStorage|document.cookie|clipboard.read|location\.href/);
+    expect(backend).not.toHaveBeenCalled();
   });
 
   it("links every install button to the free beta without unverified claims", async () => {

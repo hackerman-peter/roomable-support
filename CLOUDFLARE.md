@@ -22,6 +22,7 @@ permissions and MIME-sniffing protection.
 ## Intended URLs
 
 - Home and support: `https://roomable.deploid.now/`
+- First rent check guide: `https://roomable.deploid.now/start/`
 - Privacy policy: `https://roomable.deploid.now/privacy/`
 - Terms of use: `https://roomable.deploid.now/terms/`
 - Condition photos (deployed; valid-photo acceptance still pending):
@@ -171,3 +172,16 @@ link reached Apple’s Roomable beta. No interview message was sent. The home,
 support, privacy and terms pages returned 200, and a missing report token
 returned 404. The report handler, storage and private routes are unchanged.
 The last version before the pilot was `070fa032-403f-456f-9f33-26e45c8bdfb9`.
+
+### First rent check guide · 12 December 2026
+
+Version `1cb0c7e3-dede-481b-a4c7-787e081704a1` adds a three-room
+walkthrough with a fictional weekly rent example, an optional feedback email
+and updated sign-in help. Feedback opens a draft in the landlord’s mail app.
+No new data endpoint or changes to private report handling were needed.
+
+All 34 tests, type checks and the deployment dry run passed. The live guide,
+home, support, privacy, terms and both guide assets matched their published
+files. A missing report token returned 404. The mobile invitation led to the
+feedback section, including the fallback instructions for manual email.
+The previous version was `9d91b565-0210-4696-b3cc-d24880047466`.
