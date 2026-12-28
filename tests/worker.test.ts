@@ -198,6 +198,8 @@ describe("Roomable private report hosting", () => {
       "/assets/arrow.svg",
       "/assets/fonts/albertsans.woff2",
       "/assets/fonts/literata.woff2",
+      "/assets/fonts/literata-regular.woff2",
+      "/assets/fonts/literata-italic.woff2",
       "/assets/web/today.png",
       "/assets/film/roomable-launch-landscape.mp4",
       "/assets/film/roomable-launch-portrait.mp4",

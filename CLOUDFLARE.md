@@ -243,3 +243,15 @@ The five public pages and checked assets matched the release files. The
 five homepage download links, the guide link and both QR placements lead
 to the Australian App Store. The example and film use labelled earlier
 screens. Check all six download links and run the QR test on future updates.
+
+### Restored homepage · 28 December 2026
+
+Version `ccec92da-98de-49e4-a508-f1ac759a1342` restores the two-screen
+opening and the family illustrations. It retains the interactive walkthrough,
+setup and support journeys. The previous design was `1268d0bf-9ec5-40e5-b7c2-cbfc9dec43ab`.
+The final CSS URL uses v4 to refresh any older styles cached during rollout.
+
+All 42 tests passed. Both desktop and mobile Chrome opening screenshots
+matched the approved preview byte for byte. Live Chrome and WebKit journeys,
+all five public pages, the App Store links and both QR sizes passed.
+The private report handler is unchanged.
