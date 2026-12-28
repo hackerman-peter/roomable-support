@@ -15,6 +15,7 @@ function showAmount() {
   example.textContent = `If ${dollars.format(received)} of ${dollars.format(due)} arrived, ${dollars.format(due - received)} stays due. If nothing arrived, leave the item open.`;
 }
 frequency.hidden = false;
+document.querySelector('label[for="frequency"]').hidden = false;
 showAmount();
 frequency.addEventListener("change", showAmount);
 window.addEventListener("pageshow", showAmount);

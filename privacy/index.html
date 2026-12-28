@@ -4,64 +4,92 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Privacy Policy for the Roomable iOS app.">
-  <meta name="theme-color" content="#f8f3e9">
   <title>Privacy Policy — Roomable</title>
   <link rel="canonical" href="https://roomable.deploid.now/privacy/">
-  <link rel="icon" href="../assets/roomable-icon-120.png" type="image/png">
-  <link rel="apple-touch-icon" href="../assets/roomable-icon-180.png">
-  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="icon" href="/assets/roomable-icon-120.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/roomable-icon-180.png">
+  <link rel="preload" href="/assets/fonts/albertsans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css?v=2">
+  <script defer src="/assets/contents.js"></script>
 </head>
 <body>
-  <main>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="bar shell">
+      <a class="brand" href="/" aria-label="Roomable home"><img src="/assets/roomable-icon-120.png" alt="" width="38" height="38">Roomable</a>
+      <nav class="nav-links" aria-label="Main"><a class="secondary" href="/start/">First rent check</a><a href="/support/">Support</a></nav>
+    </div>
+  </header>
+  <main id="main" class="shell reader document read-grid">
     <header>
-      <a class="brand" href="../"><img class="brand-icon" src="../assets/roomable-icon-120.png" alt="">Roomable</a>
       <h1>Privacy Policy</h1>
       <p class="lead">Roomable stores the rental records you choose to add so you and the people you authorise can manage shared properties.</p>
+      <p class="small">Effective 8 September 2026.</p>
     </header>
-
-    <section>
-      <h2>Information Roomable stores</h2>
+    <details class="contents">
+      <summary>On this page</summary>
+      <nav aria-label="On this page">
+          <a href="#information-roomable-stores">Information Roomable stores</a>
+          <a href="#how-the-information-is-used">How the information is used</a>
+          <a href="#optional-usage-sharing">Optional usage sharing</a>
+          <a href="#retired-agreement-import">Retired agreement import</a>
+          <a href="#service-providers">Service providers</a>
+          <a href="#sharing-and-access">Sharing and access</a>
+          <a href="#retention-and-deletion">Retention and deletion</a>
+          <a href="#security">Security</a>
+          <a href="#children">Children</a>
+          <a href="#contact">Contact</a>
+          <a href="#changes">Changes</a>
+      </nav>
+    </details>
+    <article>
+      <h2 id="information-roomable-stores">Information Roomable stores</h2>
       <p>Roomable may store your account name, email address and user identifier; property addresses and room details; tenant names, contact details and notes; tenancy dates; rent, payment, receipt, utility and bond records; and tenancy agreement PDFs you choose to upload. When you use Google sign-in, Google's sign-in software may also process limited account, device, coarse-location, usage and diagnostic information to authenticate you and operate that service.</p>
       <p>Optional records also include room availability dates, enquiry notes, house-guide details such as Wi-Fi and access instructions, and move-in or move-out photos and notes you choose to add. Photo reports belong to a tenancy and are stored privately.</p>
 
-      <h2>How the information is used</h2>
+      <h2 id="how-the-information-is-used">How the information is used</h2>
       <p>The information is used to provide Roomable’s features: signing in, syncing rental records, sharing selected properties, tracking amounts due, preparing records and exports, and showing documents you uploaded. With your permission, basic usage information also helps improve the app, as described below. Roomable does not sell personal information, display advertising, or use app data for cross-app tracking.</p>
 
-      <h2>Optional usage sharing</h2>
+      <h2 id="optional-usage-sharing">Optional usage sharing</h2>
       <p>If you allow usage sharing during onboarding or in Settings, Roomable records app visits, features used and generic save failures to help improve the app. These records include your account identifier, app build and event times, and are stored in Supabase for up to 90 days. They do not include tenant details, property addresses, financial amounts, documents, photos or message contents. No advertising tracking or screen recording is used.</p>
       <p>Sharing is off until you agree. Choosing Not now or closing the question keeps it off. You can change your choice at Settings → Usage sharing. This choice applies to your account on each device, not to other devices. Turning it off stops future sharing and clears unsent usage events; previously received events expire within the retention period. Deleting your account removes its analytics records.</p>
 
-      <h2>Retired agreement import</h2>
+      <h2 id="retired-agreement-import">Retired agreement import</h2>
       <p>Fill from agreement was retired on 10 September 2026. Roomable no longer sends agreements to an AI provider. You can enter tenant details manually and separately store signed agreements in private document storage.</p>
       <p>Before retirement, an explicitly selected PDF, including its personal information, could be sent through Supabase to Anthropic’s API for suggestions. The endpoint did not intentionally persist document contents in Roomable’s database or logs. Existing unfinished form drafts and confirmed tenancy records remain protected by the normal account and property-access controls.</p>
       <p>Retirement does not promise immediate deletion or zero retention of earlier requests by Anthropic. Its standard API retention policy includes exceptions for legal requirements and usage-policy enforcement. See <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">Anthropic’s commercial data retention policy</a> and <a href="https://www.anthropic.com/legal/privacy">privacy policy</a>. Historical account-linked attempt counters contain no agreement text.</p>
 
-      <h2>Service providers</h2>
+      <h2 id="service-providers">Service providers</h2>
       <p>Roomable uses Supabase for authentication, database storage, private document storage and optional usage sharing. If you choose Google or Apple sign-in, that provider processes the sign-in according to its own privacy policy. Roomable receives only the account information required to authenticate you. Google's sign-in software may process limited identifiers, usage and diagnostic information for authentication-service analytics, as declared in its Apple privacy manifest.</p>
       <p>Supabase also stores condition photos. Cloudflare hosts the support website and read-only condition-report pages, and processes requests needed to deliver those pages.</p>
 
-      <h2>Sharing and access</h2>
+      <h2 id="sharing-and-access">Sharing and access</h2>
       <p>Inside the app, property records are visible only to accounts that a property owner has authorised. Owners can assign full-owner, manager or view-only access and can remove access. House guides remain inside this authenticated property access.</p>
       <p>A family member with access can choose to share condition photos using another app or a read-only report link. Anyone with that link can view that report’s photos, notes, room, address and date without signing in; keep the link private. Links expire after 30 days and an owner or manager can stop link sharing earlier. Already-issued image links may work for up to five more minutes, and photos a recipient has downloaded cannot be recalled. Roomable does not send messages automatically.</p>
 
-      <h2>Retention and deletion</h2>
+      <h2 id="retention-and-deletion">Retention and deletion</h2>
       <p>You can start account deletion inside Roomable at Settings → Account &amp; family → Delete account. Your sign-in identity, Roomable profile and property access are removed. If you are the only owner of a property, its Roomable rooms, tenants, payments, uploaded documents and condition photos are also deleted after you confirm. Records belonging to a property that has another owner remain available to that owner, but your Roomable profile is removed.</p>
       <p>Some non-identifying transaction or security audit references may be retained where reasonably needed to protect record integrity, prevent fraud, or meet legal obligations. Roomable removes protected copies saved by the app on your device when deletion completes.</p>
 
-      <h2>Security</h2>
+      <h2 id="security">Security</h2>
       <p>Roomable uses encrypted network connections, private document storage and property-level access controls. No system can guarantee absolute security, so owners should grant access only to people they trust and keep their device and sign-in account secure.</p>
 
-      <h2>Children</h2>
+      <h2 id="children">Children</h2>
       <p>Roomable is a business and property-management tool and is not directed to children under 13.</p>
 
-      <h2>Contact</h2>
+      <h2 id="contact">Contact</h2>
       <p>For privacy questions or deletion help, email <a href="mailto:peter.liang.official@gmail.com?subject=Roomable%20privacy">peter.liang.official@gmail.com</a>.</p>
 
-      <h2>Changes</h2>
+      <h2 id="changes">Changes</h2>
       <p>If this policy changes materially, the updated version and effective date will be published on this page.</p>
-    </section>
-
-    <footer>Effective 8 September 2026.</footer>
+    </article>
   </main>
+  <footer class="page-footer">
+    <div class="shell">
+      <a class="brand" href="/" aria-label="Roomable home"><img src="/assets/roomable-icon-120.png" alt="" width="38" height="38">Roomable</a>
+      <nav class="foot-links" aria-label="Help and policies"><a href="/start/">First rent check</a><a href="/support/">Support</a><a href="/terms/">Terms</a></nav>
+    </div>
+  </footer>
 </body>
 </html>

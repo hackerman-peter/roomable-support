@@ -1,21 +1,7 @@
-.install-options {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
-}
+.install-options { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
 .install-options .scan-code, .install-options .scan-label { display: none; }
+.install-options .small { margin-top: 10px; }
 @media (min-width: 1024px) {
-  .install-options .scan-code {
-    display: block;
-    width: 148px;
-    height: 148px;
-    border-radius: 14px;
-  }
-  .install-options .scan-label {
-    display: block;
-    font-size: 17px;
-    font-weight: 600;
-    line-height: 1.3;
-  }
+  .install-options .scan-code { display: block; width: 148px; height: 148px; border-radius: 8px; }
+  .install-options .scan-label { display: block; margin-bottom: 10px; font-size: 1rem; font-weight: 600; }
 }

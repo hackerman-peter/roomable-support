@@ -82,6 +82,8 @@ describe("Roomable private report hosting", () => {
   it.each(["/", "/support/", "/privacy/", "/terms/", "/start/"])("serves the public page %s", async (path) => {
     const response = await open(path);
     expect(response.status).toBe(200);
+    expect(response.headers.get("Cache-Control")).toContain("no-transform");
+    expect(response.headers.get("Content-Security-Policy")).toContain("script-src 'self';");
     const html = await response.text();
     expect(html).toContain("Roomable");
     expect(html).not.toMatch(/testflight|\bbeta\b(?!-)/i);
@@ -140,9 +142,13 @@ describe("Roomable private report hosting", () => {
     const html = await (await open("/")).text();
     const guide = await (await open("/start/")).text();
     const storeLinks = (page: string) => [...page.matchAll(/href="(https:\/\/apps\.apple\.com\/[^"]+)"/g)].map(m => m[1]);
-    expect(storeLinks(html)).toEqual(Array(6).fill(appStoreURL));
+    expect(storeLinks(html)).toEqual(Array(5).fill(appStoreURL));
     expect(storeLinks(guide)).toEqual([appStoreURL]);
-    expect(html).toMatch(/<noscript>[\s\S]*Download Roomable free on the App Store[\s\S]*<\/noscript>/);
+    for (const id of ["main-nav", "hero-title", "demo", "pilot", "download"]) {
+      const section = html.split(`id="${id}"`)[1].split(/<\/(nav|section)>/)[0];
+      expect(section).toContain(`href="${appStoreURL}"`);
+    }
+    expect(html).not.toMatch(/<x-dc|{{|<script(?![^>]*src=)/);
     expect(html).not.toContain('content="noindex"');
     expect(html).toContain("Download on the App Store");
     expect(html).toContain('href="/support/"');
@@ -152,7 +158,7 @@ describe("Roomable private report hosting", () => {
   it("offers the verified App Store QR code on both desktop pages", async () => {
     for (const path of ["/", "/start/"]) {
       const html = await (await open(path)).text();
-      expect(html).toContain('href="/assets/install.css"');
+      expect(html).toContain('href="/assets/install.css?v=2"');
       expect(html).toContain('src="/assets/app-store.png"');
       expect(html).toContain("Scan with your iPhone");
     }
@@ -173,18 +179,57 @@ describe("Roomable private report hosting", () => {
     expect(html).toContain('href="#pilot"');
     expect(html).toContain('id="pilot"');
     expect(html).toContain("mailto:peter.liang.official+roomablepilot@gmail.com?subject=Roomable%20pilot%20interview");
-    expect(html).toContain('scrollIntoView');
+    expect(html).toContain('id="story"');
     const interview = html.split('id="pilot"')[1].split("</section>")[0];
     expect(interview).toContain(`href="${appStoreURL}"`);
-    expect(interview).toContain("Just get the free app");
+    expect(interview).toContain("Get the free app");
     expect(html).not.toMatch(/<form|<input/i);
   });
 
-  it("serves the beta screens, existing interactive demo and film", async () => {
-    for (const path of ["/assets/web/beta-today.png", "/assets/web/beta-calendar.png", "/assets/web/beta-today-zh.png", "/assets/marketing/runtime.js", "/assets/marketing/react.js", "/assets/marketing/react-dom.js", "/assets/web/today.png", "/assets/film/roomable-launch-landscape.mp4", "/assets/film/roomable-launch-portrait.mp4"]) {
+  it("serves the app screens, first-party assets and both orientations of the film", async () => {
+    for (const path of [
+      "/assets/web/beta-today.png",
+      "/assets/web/beta-calendar.png",
+      "/assets/web/beta-today-zh.png",
+      "/assets/home.css",
+      "/assets/home.js",
+      "/assets/contents.js",
+      "/assets/plan.svg",
+      "/assets/arrow.svg",
+      "/assets/fonts/albertsans.woff2",
+      "/assets/fonts/literata.woff2",
+      "/assets/web/today.png",
+      "/assets/film/roomable-launch-landscape.mp4",
+      "/assets/film/roomable-launch-portrait.mp4",
+    ]) {
       expect((await open(path)).status).toBe(200);
     }
   });
+
+  it("exposes the whole payment walkthrough before JavaScript enhancement", async () => {
+    const html = await (await open("/")).text();
+    const steps = [...html.matchAll(/<div id="step-(\d)" class="explanation">([\s\S]*?)<\/div>/g)];
+    expect(steps.map(step => step[1])).toEqual(["1", "2", "3", "4", "5", "6"]);
+    for (const [, , body] of steps) {
+      const image = body.match(/src="([^"]+)"/)![1];
+      expect((await open(image)).status).toBe(200);
+    }
+    expect(steps[3][2]).toContain("$150");
+    expect(steps[3][2]).toContain("$66");
+    expect(html).toContain('href="#demo"');
+    expect(html).toContain('href="/start/"');
+  });
+
+  it.each(["/", "/start/", "/support/", "/privacy/", "/terms/"])(
+    "keeps section links and skip navigation usable at %s", async path => {
+      const html = await (await open(path)).text();
+      expect(html).toContain('href="#main"');
+      expect(html).toContain('href="/assets/site.css?v=2"');
+      for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) {
+        expect(html.split(`id="${id}"`)).toHaveLength(2);
+      }
+    },
+  );
 
   it("keeps unknown non-report paths as 404", async () => {
     expect((await open("/not-a-real-page/" )).status).toBe(404);

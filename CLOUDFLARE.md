@@ -222,3 +222,24 @@ On macOS, run `swift Verification/app-store-qr.swift` from the site root to
 check the original QR image and its 148px display size. If the App Store URL
 changes, update the pages, tests and Swift file, regenerate with `--write`,
 verify both sizes, then update the image checksum in the test.
+
+### Public website usability pass · 28 December 2026
+
+Version `1268d0bf-9ec5-40e5-b7c2-cbfc9dec43ab` serves the updated homepage,
+first rent check, support, privacy and terms pages. The pre-redesign version
+was `86017366-e70d-40b8-be93-f949fb779b61`. The private report handler is
+unchanged.
+
+The public pages use same-origin scripts, styles and fonts. Keep
+`no-transform` on these HTML routes to prevent Cloudflare from adding a
+beacon that the site's script policy blocks. To verify the actual browser
+response, request the page with `Accept: text/html` and check for extra
+scripts. The default curl request did not trigger the injection.
+
+All 42 tests, type checks and the deployment dry run passed. Live Chrome
+and WebKit checks covered 390px and 1440px, support and policy links, the
+payment walkthrough, video, setup guide and JavaScript-disabled fallback.
+The five public pages and checked assets matched the release files. The
+five homepage download links, the guide link and both QR placements lead
+to the Australian App Store. The example and film use labelled earlier
+screens. Check all six download links and run the QR test on future updates.

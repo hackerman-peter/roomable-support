@@ -4,46 +4,56 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Help and support for Roomable, the room-rental organiser for landlords.">
-  <meta name="theme-color" content="#f8f3e9">
   <title>Roomable Support</title>
   <link rel="canonical" href="https://roomable.deploid.now/support/">
   <link rel="icon" href="/assets/roomable-icon-120.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/roomable-icon-180.png">
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="preload" href="/assets/fonts/albertsans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css?v=2">
 </head>
 <body>
-  <main>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="bar shell">
+      <a class="brand" href="/" aria-label="Roomable home"><img src="/assets/roomable-icon-120.png" alt="" width="38" height="38">Roomable</a>
+      <nav class="nav-links" aria-label="Main"><a href="/start/">First rent check</a></nav>
+    </div>
+  </header>
+  <main class="shell reader document" id="main">
     <header>
-      <a class="brand" href="/"><img class="brand-icon" src="/assets/roomable-icon-120.png" alt="">Roomable</a>
-      <h1>Room-rental records, kept simple.</h1>
-      <p class="lead">Help for landlords using Roomable to organise rooms, tenants, rent, utilities, bonds and signed agreements.</p>
+      <h1>Roomable support</h1>
+      <p class="lead">New to Roomable? <a href="/start/">Set up a room and check your first payment.</a></p>
+      <a class="text-link contact-link" href="#contact">Contact support</a>
     </header>
-
-    <section class="card">
-      <h2>Need help?</h2>
-      <p>Email us with what you were trying to do, what happened, and your iPhone model. Please do not email tenancy agreements, passwords or other sensitive tenant information.</p>
-      <a class="button" href="mailto:peter.liang.official@gmail.com?subject=Roomable%20support">Email Roomable support</a>
-    </section>
-
-    <section>
-      <h2>Signing in</h2>
-      <p>Roomable offers Apple and Google sign-in. When you come back, use the same sign-in method and account. A new account starts with an empty workspace.</p>
-      <p><a href="/start/">Set up your first rooms and check rent →</a></p>
-
-      <h2>Sharing a property</h2>
-      <p>If you own the property, open Settings → Account &amp; family and tap <strong>Invite a family member</strong>. Choose which properties to share and how much access to give.</p>
-
-      <h2>Deleting your account</h2>
-      <p>Open Settings → Account &amp; family → Delete account. Roomable shows what will be removed before asking for final confirmation. Shared homes stay with their other owners; a home with no other owner and its Roomable records will be deleted.</p>
-
-      <h2>Privacy</h2>
-      <p>Read the <a href="/privacy/">Roomable Privacy Policy</a> for details about the information the app stores and how account deletion works.</p>
-
-      <h2>Terms</h2>
-      <p>Read the <a href="/terms/">Roomable Terms of Use</a>.</p>
-    </section>
-
-    <footer>Roomable is built for Australian room-rental landlords. Last updated 12 December 2026.</footer>
+    <div class="help-grid">
+      <div>
+        <h2>Signing in</h2>
+        <p>Roomable offers Apple and Google sign-in. If your rooms look empty, check that you used the same sign-in method and account as before.</p>
+        <h2>Sharing a property</h2>
+        <p>As the owner, go to <strong>Settings → Account &amp; family → Invite a family member</strong>. Choose which properties to share and how much access to give.</p>
+        <h2>Deleting your account</h2>
+        <p>Go to <strong>Settings → Account &amp; family → Delete account</strong>. Roomable shows what will be removed before you confirm.</p>
+        <p>If you’re the only owner, the property and its Roomable records will be deleted. Properties with another owner stay with them.</p>
+        <a class="text-link" href="/privacy/#retention-and-deletion">Read about retention and deletion</a>
+      </div>
+      <aside id="contact">
+        <h2>Contact support</h2>
+        <p>Tell us what you tried, what happened and which iPhone you use. Leave out passwords, tenancy agreements and tenant details.</p>
+        <a class="button external" href="mailto:peter.liang.official@gmail.com?subject=Roomable%20support">Email Roomable support</a>
+        <details>
+          <summary>Email app didn’t open?</summary>
+          <p class="small">Copy this address and use the subject “Roomable support”.</p>
+          <p class="address">peter.liang.official@gmail.com</p>
+        </details>
+      </aside>
+    </div>
   </main>
+  <footer class="page-footer">
+    <div class="shell">
+      <a class="brand" href="/" aria-label="Roomable home"><img src="/assets/roomable-icon-120.png" alt="" width="38" height="38">Roomable</a>
+      <nav class="foot-links" aria-label="Help and policies"><a href="/start/">First rent check</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+    </div>
+  </footer>
 </body>
 </html>
