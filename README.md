@@ -12,7 +12,7 @@ Email [peter.liang.official@gmail.com](mailto:peter.liang.official@gmail.com?sub
 
 ## Common questions
 
-- The free iPhone beta offers Apple and Google sign-in. Use the same account when you return. Follow the [first rent check guide](https://roomable.deploid.now/start/) to set up an existing tenancy.
+- [Roomable for iPhone](https://apps.apple.com/au/app/roomable/id6804918720) is free on the Australian App Store and offers Apple and Google sign-in. Use the same account when you return. Follow the [first rent check guide](https://roomable.deploid.now/start/) to set up an existing tenancy.
 - Property owners can open Settings → Account & family → Invite a family member and choose what to share.
 - **Deleting an account:** Open Settings → Account & family → Delete account. Roomable shows what will be removed before final confirmation.
 

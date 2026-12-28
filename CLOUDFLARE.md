@@ -205,7 +205,20 @@ The previous version was `ae553e7d-0638-4369-8838-4d0058cec355`.
 
 All 36 tests, type checking, the deployment dry run and release web checks passed.
 The live pages show the code at 148 pixels on desktop and hide it at 390 pixels.
-On macOS, `swift Verification/testflight-qr.swift` decodes the original and
-display size. If Apple changes the invitation, update the URL in the pages,
-tests and Swift file, regenerate with `--write`, check the decoded URL, then
-update the image checksum in the test.
+
+### Australian App Store launch · 28 December 2026
+
+Version `86017366-e70d-40b8-be93-f949fb779b61` points all seven download links
+and both desktop QR placements to [Roomable on the Australian App Store](https://apps.apple.com/au/app/roomable/id6804918720).
+It supersedes `15510422-a724-401f-b6fc-f1524eb3bda6`. The interview and
+feedback links are unchanged.
+
+All 36 tests, type checks and the deployment dry run passed. Chrome and
+WebKit layout checks covered 320–1440px and the no-JavaScript fallback.
+All five live public pages and the QR image matched the verified build.
+The old QR image and a missing report token both returned 404.
+
+On macOS, run `swift Verification/app-store-qr.swift` from the site root to
+check the original QR image and its 148px display size. If the App Store URL
+changes, update the pages, tests and Swift file, regenerate with `--write`,
+verify both sizes, then update the image checksum in the test.

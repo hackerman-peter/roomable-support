@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import worker from "../src/worker";
 
 const token = "ab".repeat(32);
+const appStoreURL = "https://apps.apple.com/au/app/roomable/id6804918720";
 const request = (path: string, init?: RequestInit) => new Request(`https://roomable.deploid.now${path}`, init);
 const open = (path: string, init?: RequestInit) => worker.fetch(request(path, init), env);
 
@@ -81,7 +82,9 @@ describe("Roomable private report hosting", () => {
   it.each(["/", "/support/", "/privacy/", "/terms/", "/start/"])("serves the public page %s", async (path) => {
     const response = await open(path);
     expect(response.status).toBe(200);
-    expect(await response.text()).toContain("Roomable");
+    const html = await response.text();
+    expect(html).toContain("Roomable");
+    expect(html).not.toMatch(/testflight|\bbeta\b(?!-)/i);
   });
 
   it("lists only canonical public pages for search engines", async () => {
@@ -104,7 +107,7 @@ describe("Roomable private report hosting", () => {
     }
   });
 
-  it("leads to first rent setup from both the invitation and support", async () => {
+  it("leads to first rent setup from both the homepage and support", async () => {
     const [home, support] = await Promise.all(["/", "/support/"].map(async path => (await open(path)).text()));
     expect(home).toContain('href="/start/"');
     expect(home).toContain('href="/start/#feedback"');
@@ -116,7 +119,6 @@ describe("Roomable private report hosting", () => {
   it("keeps check-ins voluntary and out of the report backend", async () => {
     const backend = vi.spyOn(globalThis, "fetch");
     const page = await (await open("/start/")).text();
-    expect(page).toContain('href="https://testflight.apple.com/join/btHHRKJE"');
     expect(page).toContain('id="feedback"');
     expect(page).toContain("Track rent from");
     expect(page).toContain("Record payment");
@@ -134,35 +136,36 @@ describe("Roomable private report hosting", () => {
     expect(backend).not.toHaveBeenCalled();
   });
 
-  it("links every install button to the free beta without unverified claims", async () => {
+  it("links every install button to Roomable on the Australian App Store", async () => {
     const html = await (await open("/")).text();
-    expect(html.match(/href="https:\/\/testflight\.apple\.com\/join\/btHHRKJE"/g)).toHaveLength(6);
-    expect(html).toMatch(/<noscript>[\s\S]*Try Roomable free on TestFlight[\s\S]*<\/noscript>/);
+    const guide = await (await open("/start/")).text();
+    const storeLinks = (page: string) => [...page.matchAll(/href="(https:\/\/apps\.apple\.com\/[^"]+)"/g)].map(m => m[1]);
+    expect(storeLinks(html)).toEqual(Array(6).fill(appStoreURL));
+    expect(storeLinks(guide)).toEqual([appStoreURL]);
+    expect(html).toMatch(/<noscript>[\s\S]*Download Roomable free on the App Store[\s\S]*<\/noscript>/);
     expect(html).not.toContain('content="noindex"');
-    expect(html).toContain("Try free on TestFlight");
+    expect(html).toContain("Download on the App Store");
     expect(html).toContain('href="/support/"');
-    expect(html).not.toMatch(/apps\.apple\.com|App Store|5-stars|<blockquote|showLaurel|launch-preview-notice|Tap the circle/i);
+    expect(html).not.toMatch(/5-stars|<blockquote|showLaurel|launch-preview-notice|Tap the circle/i);
   });
 
-  it("hands desktop visitors the same Apple invitation as the iPhone links", async () => {
+  it("offers the verified App Store QR code on both desktop pages", async () => {
     for (const path of ["/", "/start/"]) {
       const html = await (await open(path)).text();
       expect(html).toContain('href="/assets/install.css"');
-      expect(html).toContain('src="/assets/testflight.png"');
+      expect(html).toContain('src="/assets/app-store.png"');
       expect(html).toContain("Scan with your iPhone");
-      const invitations = html.match(/https:\/\/testflight\.apple\.com\/join\/[^"]+/g);
-      expect(new Set(invitations)).toEqual(new Set(["https://testflight.apple.com/join/btHHRKJE"]));
     }
     const css = await (await open("/assets/install.css")).text();
     expect(css).toMatch(/\.scan-code,.*display: none/);
     expect(css).toContain("@media (min-width: 1024px)");
-    const image = await open("/assets/testflight.png");
+    const image = await open("/assets/app-store.png");
     expect(image.status).toBe(200);
     expect(image.headers.get("Content-Type")).toContain("image/png");
-    // Verify the payload with Verification/testflight-qr.swift before accepting replacement bytes.
+    // Verify the payload with Verification/app-store-qr.swift before accepting replacement bytes.
     const digest = await crypto.subtle.digest("SHA-256", await image.arrayBuffer());
     const hex = [...new Uint8Array(digest)].map(x => x.toString(16).padStart(2, "0")).join("");
-    expect(hex).toBe("de594e39289da625d162a96836f75cfbf6d8fa32d955c50067b365f26f51aaaa");
+    expect(hex).toBe("fd3bb880b26f44076b8001b7535389bd889c9c4f0ca982b64d3243bd29634f60");
   });
 
   it("keeps interviews optional and separate from installation", async () => {
@@ -171,7 +174,9 @@ describe("Roomable private report hosting", () => {
     expect(html).toContain('id="pilot"');
     expect(html).toContain("mailto:peter.liang.official+roomablepilot@gmail.com?subject=Roomable%20pilot%20interview");
     expect(html).toContain('scrollIntoView');
-    expect(html).toMatch(/id="pilot"[^]*?href="https:\/\/testflight\.apple\.com\/join\/btHHRKJE"[^>]*>Try the free beta without an interview/);
+    const interview = html.split('id="pilot"')[1].split("</section>")[0];
+    expect(interview).toContain(`href="${appStoreURL}"`);
+    expect(interview).toContain("Just get the free app");
     expect(html).not.toMatch(/<form|<input/i);
   });
 
